@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <title>Dependent Dropdown</title>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    </head>
+    <body>
+        <h2>Country, State, District Dropdown</h2>
+
+        <select id="country">
+            <option value="">Select Country</option>
+        </select>
+        <select id="state">
+            <option value="">Select State</option>
+        </select>
+        <select id="district">
+            <option value="">Select District</option>
+        </select>
+
+    <script>
+        $(document).ready(function(){
+            $.get("/api/location/countries", function(data){
+                console.log(data);
+                $.each(data,function(index,country){
+                    $("#country").append('<option value="'+country+'">'+country+'</option>')
+                })
+            })
+        })
+    </script>
+
+
+    </body>
+</html>
